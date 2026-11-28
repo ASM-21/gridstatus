@@ -55,8 +55,15 @@ isone.get_interconnection_queue()
 ```
 
 ## PJM
-```{code-cell}
 
-pjm = gridstatus.PJM()
+`gridstatus.PJM()` needs a PJM API key. Register for a free key at
+[apiportal.pjm.com](https://apiportal.pjm.com/), then either set the `PJM_API_KEY`
+environment variable or pass the key directly. This example is not run when these
+docs are built, because the docs build has no key.
+
+```{code-cell}
+:tags: [skip-execution]
+
+pjm = gridstatus.PJM(api_key="YOUR_PJM_API_KEY")  # or set PJM_API_KEY and call gridstatus.PJM()
 pjm.get_interconnection_queue()
 ```
