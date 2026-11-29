@@ -40,8 +40,13 @@ class TestPJM(BaseTestISO):
 
     @mock.patch.dict(os.environ, {"PJM_API_KEY": ""})
     def test_api_key_raises_if_missing(self):
-        with pytest.raises(ValueError):
-            _ = PJM(api_key=None)
+        # Constructing PJM without a key is allowed (the interconnection queue
+        # does not use it); api.pjm.com calls raise before any request is made.
+        pjm = PJM(api_key=None)
+        with mock.patch.object(pjm, "_make_api_call") as call:
+            with pytest.raises(ValueError, match="PJM_API_KEY"):
+                pjm._data_miner_page("load_frcstd_7_day", {})
+            call.assert_not_called()
 
     """get_fuel_mix"""
 
