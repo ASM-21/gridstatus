@@ -1571,7 +1571,7 @@ class TestNYISO(BaseTestISO):
         ]
         assert df["Publish Time"].nunique() == 1
         assert (
-            (df["Interval End"] - df["Interval Start"]) == pd.Timedelta(days=1)
+            df["Interval End"] == df["Interval Start"] + pd.DateOffset(days=1)
         ).all()
         assert len(df) > 0
 

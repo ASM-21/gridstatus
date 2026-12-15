@@ -673,7 +673,7 @@ class NYISO(ISOBase):
         df["Interval Start"] = pd.to_datetime(df["Interval Start"]).dt.tz_localize(
             self.default_timezone,
         )
-        df["Interval End"] = df["Interval Start"] + pd.Timedelta(days=1)
+        df["Interval End"] = df["Interval Start"] + pd.DateOffset(days=1)
         df["Publish Time"] = publish_time
 
         df["Generation Outage"] = pd.to_numeric(

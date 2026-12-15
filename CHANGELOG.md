@@ -93,6 +93,9 @@
 * `get_interchange_real_time` returns historical data again. The cutoff for SPP's March 2026 file rename (`TieFlows_SPP_` prefix) was a timezone-naive timestamp compared with the timezone-aware start date, so every date more than two days old, such as `get_interchange_real_time("2025-01-01")`, raised `TypeError: Cannot compare tz-naive and tz-aware timestamps`, and date ranges raised `ValueError: No objects to concatenate`. The cutoff is now in Central time, and the start of a date range goes through the same date handling as a single date.
 * `get_west_interchange_real_time` reads SWPW historical files from April 2026 on. Since `TieFlows_SWPW_Apr2026.csv`, SPP names the time column `#GMTTIME` instead of `GMTTIME`, so `get_west_interchange_real_time("2026-04-01")` raised `KeyError: 'GMTTime'` and a March to May 2026 range returned only March. A leading `#` is now stripped from column names in both interchange methods.
 
+#### AESO, CAISO, ISONE, NYISO and PJM
+* Daily rows end at the next local midnight on DST change days. `AESO.get_daily_average_pool_price`, the daily curtailment tables of `CAISO.get_caiso_renewables_report`, `ISONEAPI.get_capacity_forecast_7_day`, `NYISO.get_generation_outages_forecast` and `PJM.get_projected_peak_tie_flow` set `Interval End` to `Interval Start` plus 24 hours, so the 23 hour spring-forward day ended at 1 AM the next day, overlapping the next day's row, and the 25 hour fall-back day ended at 11 PM the same day, leaving a one-hour gap. The AESO daily average pool price for March 9, 2025 ended at 2025-03-10 01:00 MDT and the one for November 2, 2025 at 2025-11-02 23:00 MST. `Interval End` now adds one calendar day, as the other daily methods already do.
+
 #### All ISOs
 * Methods that split requests by hour or 5 minutes return the whole day for `"today"` on DST days. The range was 24 hours, so it stopped at 23:00 on the 25 hour fall-back day and ran into the next day on the 23 hour spring-forward day.
 

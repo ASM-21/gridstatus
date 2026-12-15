@@ -3939,8 +3939,6 @@ class CAISO(ISOBase):
                 )
             elif unit == "hour":
                 interval_end_timedelta = pd.Timedelta(hours=duration)
-            elif unit == "day":
-                interval_end_timedelta = pd.Timedelta(days=duration)
             else:
                 interval_end_timedelta = pd.DateOffset(**{f"{unit}s": duration})
 
